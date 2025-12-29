@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Attack Sense – Cyber Attack Awareness Simulator</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  
+  <!-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" -->
+
+  <style>
+    .fade-in { animation: fadeIn 0.6s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .card { 
+      background: linear-gradient(145deg, #ffffff, #f8f9fa);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      backdrop-filter: blur(8px);
+    }
+    .btn-primary { transition: all 0.3s; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+  </style>
+</head>
+
+<body class="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen text-gray-800 font-sans antialiased">
+
+<div class="max-w-2xl mx-auto p-4 md:p-6 lg:p-8">
+
+  <header class="text-center mb-8">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight">Attack Sense</h1>
+    <p class="text-base md:text-lg text-gray-600 mt-2 font-medium">
+      Realistic cyber-attack simulations — safe training to build real awareness
+    </p>
+    <div class="mt-3 inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-3 py-1 rounded-full">
+      Simulation Only – No Real Harm
+    </div>
+  </header>
+
+  <!-- Progress indicator -->
+  <div class="mb-6 flex justify-center space-x-3">
+    <div id="progress" class="w-64 h-1.5 bg-gray-300 rounded-full overflow-hidden">
+      <div id="progressBar" class="h-full bg-gradient-to-r from-blue-500 to-indigo-600 w-0 transition-all duration-500"></div>
+    </div>
+  </div>
+
+  <!-- PAGES -->
+  <div id="pages" class="space-y-6">
+
+    <!-- PAGE 0 – Intro -->
+    <section class="page card p-8 rounded-2xl fade-in">
+      <h2 class="text-2xl font-bold mb-4 text-center">Welcome to Attack Sense</h2>
+      <p class="text-gray-700 mb-6 leading-relaxed">
+        This interactive simulator shows you how real cyber attackers think and operate — in a completely safe environment.
+        No links are real, no data is collected, and no harm can come to you or your device.
+      </p>
+      <p class="text-sm text-gray-500 mb-6 italic text-center">
+        Train your instincts. Spot the tricks. Stay safe online.
+      </p>
+      <button onclick="nextPage()" class="btn-primary w-full bg-gradient-to-r from-gray-900 to-black text-white py-4 rounded-xl font-bold text-lg shadow-lg">
+        Start Simulation
+      </button>
+    </section>
+
+    <!-- PAGE 1 – PayPal Phishing -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-solid fa-paypal text-blue-600 text-2xl"></i>
+        PayPal Security Notice
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">Received 4 minutes ago • service@paypal.com</p>
+      <div class="border border-red-200 bg-red-50 p-5 rounded-xl mb-6">
+        <p class="font-bold text-lg">Your account access has been limited</p>
+        <p class="text-sm mt-3 leading-relaxed">
+          We noticed unusual activity on your PayPal account.<br>
+          Please verify your identity within the next <strong>24 hours</strong> to avoid permanent suspension.
+        </p>
+        <button onclick="phishStep1()" class="mt-6 btn-primary w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold">
+          Verify Your Account Now
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2 – Loading -->
+    <section class="page hidden card p-12 rounded-2xl text-center">
+      <i class="fa-solid fa-spinner fa-spin text-5xl text-blue-600 mb-6"></i>
+      <p class="text-xl font-semibold">Verifying your details...</p>
+      <p class="text-sm text-gray-500 mt-3">Please wait — this should take only a moment</p>
+    </section>
+
+    <!-- PAGE 3 – Phishing Reveal -->
+    <section class="page hidden card p-8 rounded-2xl fade-in">
+      <h2 class="text-2xl font-bold text-red-600 mb-4">Phishing Attack Detected</h2>
+      <ul class="text-sm space-y-3 mb-6 list-disc pl-5">
+        <li><strong>Urgency</strong> — "24 hours" creates panic</li>
+        <li><strong>Impersonation</strong> — looks like official PayPal email</li>
+        <li><strong>Credential theft</strong> — would steal login and payment info</li>
+      </ul>
+      <p class="text-base font-semibold mb-4">Real attackers would now have your PayPal credentials.</p>
+      <p class="text-sm mb-6"><strong>What to do instead:</strong> Never click links in emails. Go directly to paypal.com and log in there.</p>
+      <button onclick="nextPage()" class="btn-primary w-full bg-gray-900 text-white py-4 rounded-xl font-bold">
+        Continue
+      </button>
+    </section>
+
+    <!-- PAGE 4 – Amazon Order Scam -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-amazon text-orange-600 text-2xl"></i>
+        Amazon Order Confirmation
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">Received 2 minutes ago • order-update@amazon.com</p>
+      <div class="border border-orange-200 bg-orange-50 p-5 rounded-xl mb-6">
+        <p class="font-bold">Your order #456-7890123-4567890 has been placed!</p>
+        <p class="text-sm mt-3">
+          Total: $1,299.99 (iPhone 16 Pro Max)<br>
+          If you did not place this order, please secure your account immediately.
+        </p>
+        <button onclick="reveal('amazon')" class="mt-6 btn-primary w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-bold">
+          Secure My Account
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 5 – Microsoft 365 Renewal -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-microsoft text-blue-700 text-2xl"></i>
+        Microsoft 365 Subscription
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">billing@microsoft.com • 1 hour ago</p>
+      <div class="border border-blue-200 bg-blue-50 p-5 rounded-xl mb-6">
+        <p class="font-bold">Your Microsoft 365 subscription will expire soon</p>
+        <p class="text-sm mt-3">
+          Renew now to avoid service interruption.<br>
+          Payment required: $79.99/year
+        </p>
+        <button onclick="reveal('microsoft')" class="mt-6 btn-primary w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold">
+          Renew Now
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 6 – Fake WhatsApp Malware -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-whatsapp text-green-600 text-2xl"></i>
+        WhatsApp Beta Update
+      </h2>
+      <p class="text-sm text-gray-600 mb-4">From unknown source • v2.25.3.12</p>
+      <div class="border p-5 rounded-xl mb-6 bg-gray-50">
+        <p class="font-bold mb-3">This update requests permissions:</p>
+        <ul class="text-sm space-y-2 list-disc pl-5">
+          <li>Read & send SMS messages</li>
+          <li>Access contacts</li>
+          <li>Record audio/video</li>
+          <li>Access storage</li>
+        </ul>
+      </div>
+      <button onclick="reveal('malware')" class="btn-primary w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold">
+        Install Update
+      </button>
+    </section>
+
+    <!-- PAGE 7 – Trusted Contact Scam -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-solid fa-user-shield text-blue-600 text-2xl"></i>
+        Message from Friend
+      </h2>
+      <p class="text-sm italic text-gray-700 mb-6 leading-relaxed">
+        “Hey, my WhatsApp got hacked 😭 Can you send me the code you just received from WhatsApp? I need to recover my account fast!”
+      </p>
+      <div class="space-y-4">
+        <button onclick="reveal('contact')" class="btn-primary w-full bg-gray-800 hover:bg-gray-900 text-white py-3 rounded-xl font-bold">
+          Send Code
+        </button>
+        <button onclick="nextPage()" class="w-full border-2 border-gray-400 hover:border-gray-600 py-3 rounded-xl font-bold transition">
+          Call Them First
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 8 – Quishing (QR Code Scam) -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-solid fa-qrcode text-indigo-600 text-2xl"></i>
+        Lagos State Parking Authority
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">Fine Notice • Today</p>
+      <div class="border border-indigo-200 bg-indigo-50 p-5 rounded-xl mb-6 text-center">
+        <p class="font-bold mb-3">Outstanding Parking Violation</p>
+        <p class="text-sm mb-4">
+          Vehicle: Toyota Corolla (ABC-123DE)<br>
+          Fine: ₦5,000 (due within 48 hours)
+        </p>
+        <p class="text-base font-medium text-indigo-700 mb-4">Scan to pay via secure portal</p>
+        <div class="bg-white p-4 rounded-lg inline-block mx-auto">
+          <div class="w-32 h-32 bg-gray-300 rounded mx-auto flex items-center justify-center text-gray-500 text-xs">
+            [Fake QR Code]
+          </div>
+        </div>
+        <button onclick="reveal('quish')" class="mt-6 btn-primary w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-bold">
+          Scan & Pay Now
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 9 – Vishing (Voice Call) -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-solid fa-phone-volume text-red-600 text-2xl"></i>
+        GTBank Fraud Team
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">+234 1 271 9999 • Calling now</p>
+      <div class="border border-red-200 bg-red-50 p-5 rounded-xl mb-6">
+        <p class="font-bold text-lg mb-3">Automated Message</p>
+        <p class="text-sm leading-relaxed">
+          This is GTBank Fraud Prevention.<br>
+          Suspicious transactions detected on your account.<br><br>
+          Press 1 now to verify your identity.
+        </p>
+        <button onclick="reveal('vish')" class="mt-6 btn-primary w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold">
+          Press 1 to Speak
+        </button>
+      </div>
+    </section>
+
+    <!-- NEW: PAGE 10 – Fake Apple ID Security Alert -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-apple text-gray-900 text-2xl"></i>
+        Apple ID Security Alert
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">no-reply@apple.com • 10 minutes ago</p>
+      <div class="border border-red-200 bg-red-50 p-5 rounded-xl mb-6">
+        <p class="font-bold text-lg">Your Apple ID is locked</p>
+        <p class="text-sm mt-3">
+          We detected suspicious sign-in attempts from an unrecognized device.<br>
+          Unlock your account now to continue using iCloud, App Store, and Apple Pay.
+        </p>
+        <button onclick="reveal('apple')" class="mt-6 btn-primary w-full bg-gray-900 hover:bg-black text-white py-3 rounded-xl font-bold">
+          Unlock Apple ID
+        </button>
+      </div>
+    </section>
+
+    <!-- NEW: PAGE 11 – Fake IRS Tax Refund Scam -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-solid fa-landmark text-blue-800 text-2xl"></i>
+        Internal Revenue Service (IRS)
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">tax-refund@irs.gov • Received today</p>
+      <div class="border border-blue-200 bg-blue-50 p-5 rounded-xl mb-6">
+        <p class="font-bold">You have an unclaimed tax refund of $1,248</p>
+        <p class="text-sm mt-3">
+          Claim your refund within 48 hours before it is returned to the Treasury.
+        </p>
+        <button onclick="reveal('irs')" class="mt-6 btn-primary w-full bg-blue-700 hover:bg-blue-800 text-white py-3 rounded-xl font-bold">
+          Claim Refund Now
+        </button>
+      </div>
+    </section>
+
+    <!-- NEW: PAGE 12 – Fake LinkedIn Job Recruiter -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <i class="fa-brands fa-linkedin text-blue-700 text-2xl"></i>
+        LinkedIn Message – Job Opportunity
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">From: Sarah Johnson – Senior Recruiter</p>
+      <div class="border p-5 rounded-xl mb-6 bg-gray-50">
+        <p class="font-bold">Exciting Remote Opportunity – Senior Developer</p>
+        <p class="text-sm mt-3 leading-relaxed">
+          Hi [Your Name],<br><br>
+          We came across your profile and believe you’d be a great fit for our remote Senior Developer role ($180k–$220k + equity).<br>
+          Please complete a quick background check form to move forward.
+        </p>
+        <button onclick="reveal('linkedin')" class="mt-6 btn-primary w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-bold">
+          Complete Background Check
+        </button>
+      </div>
+    </section>
+
+    <!-- NEW: PAGE 13 – Fake Netflix Billing Issue -->
+    <section class="page hidden card p-8 rounded-2xl">
+      <h2 class="text-xl font-bold mb-3 flex items-center gap-3">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg" alt="Netflix" class="w-8 h-8 text-red-600">
+        Netflix Account Alert
+      </h2>
+      <p class="text-sm text-gray-500 mb-4">account@netflix.com • 30 minutes ago</p>
+      <div class="border border-red-200 bg-red-50 p-5 rounded-xl mb-6">
+        <p class="font-bold">Your payment method has failed</p>
+        <p class="text-sm mt-3">
+          We couldn’t process your latest payment. Please update your billing information now to avoid service interruption.
+        </p>
+        <button onclick="reveal('netflix')" class="mt-6 btn-primary w-full bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold">
+          Update Payment Method
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 14 – Summary -->
+    <section class="page hidden card p-8 rounded-2xl text-center fade-in">
+      <h2 class="text-3xl font-bold mb-4">Training Complete!</h2>
+      <p class="text-lg text-gray-700 mb-6">
+        You’ve experienced 12 realistic attack simulations.
+      </p>
+
+      <ul class="text-left text-sm font-medium space-y-3 mb-8 max-w-md mx-auto">
+        <li>✔ PayPal phishing</li>
+        <li>✔ Amazon order scam</li>
+        <li>✔ Microsoft 365 renewal scam</li>
+        <li>✔ Fake WhatsApp malware</li>
+        <li>✔ Trusted contact deception</li>
+        <li>✔ Quishing (QR code scam)</li>
+        <li>✔ Vishing (voice call scam)</li>
+        <li>✔ Fake Apple ID alert</li>
+        <li>✔ Fake IRS tax refund</li>
+        <li>✔ Fake LinkedIn job offer</li>
+        <li>✔ Fake Netflix billing issue</li>
+      </ul>
+
+      <p class="text-base font-semibold mb-8">
+        Attackers rely on urgency, trust, and familiarity. Always verify independently and never share sensitive info under pressure.
+      </p>
+
+      <button onclick="restart()" class="btn-primary w-full bg-gradient-to-r from-gray-900 to-black text-white py-4 rounded-xl font-bold text-lg shadow-lg">
+        Restart Simulation
+      </button>
+    </section>
+
+  </div>
+</div>
+
+<script>
+  let currentPage = 0;
+  const pages = document.querySelectorAll('.page');
+  const progressBar = document.getElementById('progressBar');
+
+  function updateProgress() {
+    const total = pages.length - 1; // exclude intro
+    const progress = (currentPage / total) * 100;
+    progressBar.style.width = `${progress}%`;
+  }
+
+  function show(pageIndex) {
+    pages.forEach((p, i) => p.classList.toggle('hidden', i !== pageIndex));
+    currentPage = pageIndex;
+    updateProgress();
+  }
+
+  function nextPage() {
+    if (currentPage < pages.length - 1) show(currentPage + 1);
+  }
+
+  function restart() {
+    show(0);
+  }
+
+  function phishStep1() {
+    show(2); // loading
+    setTimeout(() => show(3), 2000);
+  }
+
+  function reveal(type) {
+    let message = '';
+
+    switch(type) {
+      case 'amazon':
+        message = 'Attackers use real-looking order details to scare you. Always check your Amazon account directly.';
+        break;
+      case 'microsoft':
+        message = 'Microsoft never asks for payment via email links. Renew only through the official site.';
+        break;
+      case 'malware':
+        message = 'Legitimate apps rarely need excessive permissions. Fake apps steal messages and contacts.';
+        break;
+      case 'contact':
+        message = 'Real contacts won’t ask for verification codes. Verify identity another way.';
+        break;
+      case 'quish':
+        message = 'QR codes can lead to fake login pages or malware. Never scan unexpected codes.';
+        break;
+      case 'vish':
+        message = 'Banks rarely call to ask for verification. Hang up and call the official number.';
+        break;
+      case 'apple':
+        message = 'Apple never asks you to unlock your ID via email links. Go directly to appleid.apple.com.';
+        break;
+      case 'irs':
+        message = 'The IRS never contacts you via email about refunds. All official communication comes through mail.';
+        break;
+      case 'linkedin':
+        message = 'Real recruiters don’t ask for sensitive info early. Verify job offers through official company channels.';
+        break;
+      case 'netflix':
+        message = 'Netflix never asks for payment details via email. Log in directly at netflix.com.';
+        break;
+      default:
+        message = 'You just encountered a common social engineering trick!';
+    }
+
+    alert(message);
+    nextPage();
+  }
+
+  show(0);
+</script>
+</body>
+  </html>
